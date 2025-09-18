@@ -1,0 +1,29 @@
+<div class="card mt-5">
+  <h3 class="card-header p-3">Edit Post</h3>
+  <div class="card-body">
+
+    <div class="mt-1">
+      <a
+      [routerLink]="['/posts']"
+      class="btn btn-primary btn-sm">Back</a>
+    </div>
+    <form (ngSubmit)="Submit()">
+      <div class="mt-2">
+        <label for="title">Title: </label>
+        <input [(ngModel)]="title" type="text" id="title" name="title" class="form-control" />
+      </div>
+      <div class="mt-2">
+        <label for="body">Body: </label>
+        <textarea [(ngModel)]="body" id="body" name="body" class="form-control"></textarea>
+      </div>
+      @if (error) {
+        <div>
+          <span class="text-danger">{{ error}}</span>
+        </div>
+      }
+      <div class="mt-2">
+        <button class="btn btn-success">Submit</button>
+      </div>
+    </form>
+</div>
+
